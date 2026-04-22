@@ -249,71 +249,8 @@ class GraphRenderer {
             this.ctx.fillText(label, 0, node.r + 20);
             this.ctx.restore();
         });
-
-        this.drawLegend();
     }
 
-    drawLegend() {
-        const categories = [
-            { label: 'CORE NEXUS', color: this.getCSSVar('--node-concept') || '#fbbf24' },
-            { label: 'SUPPORTING VECTOR', color: this.getCSSVar('--node-argument') || '#34d399' },
-            { label: 'FRICTION POINT', color: this.getCSSVar('--node-counter') || '#fb7185' },
-            { label: 'SECONDARY INSIGHTS', color: this.getCSSVar('--node-unresolved') || '#94a3b8' }
-        ];
-
-        const padding = 20;
-        const itemGap = 30;
-        let currentX = 25;
-        const y = 30;
-
-        this.ctx.save();
-        
-        // Semi-transparent background pill
-        const pillWidth = 650;
-        const pillHeight = 36;
-        const r = 18;
-        const px = 15;
-        const py = 12;
-
-        this.ctx.beginPath();
-        this.ctx.moveTo(px + r, py);
-        this.ctx.lineTo(px + pillWidth - r, py);
-        this.ctx.quadraticCurveTo(px + pillWidth, py, px + pillWidth, py + r);
-        this.ctx.lineTo(px + pillWidth, py + pillHeight - r);
-        this.ctx.quadraticCurveTo(px + pillWidth, py + pillHeight, px + pillWidth - r, py + pillHeight);
-        this.ctx.lineTo(px + r, py + pillHeight);
-        this.ctx.quadraticCurveTo(px, py + pillHeight, px, py + pillHeight - r);
-        this.ctx.lineTo(px, py + r);
-        this.ctx.quadraticCurveTo(px, py, px + r, py);
-        this.ctx.closePath();
-
-        this.ctx.fillStyle = this.isDark ? 'rgba(15, 23, 42, 0.7)' : 'rgba(255, 255, 255, 0.9)';
-        this.ctx.fill();
-        this.ctx.strokeStyle = 'rgba(255,255,255,0.1)';
-        this.ctx.stroke();
-
-        categories.forEach(cat => {
-            // Dot
-            this.ctx.beginPath();
-            this.ctx.arc(currentX + 10, y + 2, 5, 0, Math.PI * 2);
-            this.ctx.fillStyle = cat.color;
-            this.ctx.shadowBlur = 10;
-            this.ctx.shadowColor = cat.color;
-            this.ctx.fill();
-            this.ctx.shadowBlur = 0;
-
-            // Text
-            this.ctx.font = 'bold 10px Inter, sans-serif';
-            this.ctx.fillStyle = this.isDark ? '#fff' : '#1e293b';
-            this.ctx.textAlign = 'left';
-            this.ctx.fillText(cat.label, currentX + 22, y + 4);
-
-            const metrics = this.ctx.measureText(cat.label);
-            currentX += metrics.width + itemGap + 20;
-        });
-
-        this.ctx.restore();
-    }
 
     animate() {
         this.applyPhysics();

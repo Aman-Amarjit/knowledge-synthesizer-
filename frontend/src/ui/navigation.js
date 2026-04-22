@@ -8,6 +8,17 @@ class NavigationController {
         const nextView = document.getElementById(targetId);
         if (nextView.classList.contains('is-active')) return;
 
+        // Force browser to manual scroll restoration to prevent auto-scrolling
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+
+        // Immediate scroll to top
+        window.scrollTo(0, 0);
+        if (window.uiManager && window.uiManager.lenis) {
+            window.uiManager.lenis.scrollTo(0, { immediate: true });
+        }
+
         const overlay = document.getElementById('origami-overlay');
         overlay.classList.add('active');
         this.main.classList.add('spatial-exit');
@@ -16,7 +27,7 @@ class NavigationController {
             document.querySelectorAll('.page-view').forEach(v => v.classList.remove('is-active'));
             nextView.classList.add('is-active');
             
-            // Premium Reset: Always scroll to top on view change
+            // Double-check scroll reset after view is active
             window.scrollTo(0, 0);
             if (window.uiManager && window.uiManager.lenis) {
                 window.uiManager.lenis.scrollTo(0, { immediate: true });

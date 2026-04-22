@@ -36,3 +36,6 @@ coverage.xml
 # Temp files
 temp_*
 *.tmp
+video_script.md
+hackathon_submission.txt
+hackathon_submission.md

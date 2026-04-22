@@ -7,7 +7,7 @@ from collections import Counter
 from datetime import datetime
 
 # CORE LIBRARIES
-from fastapi import FastAPI, UploadFile, File, Form, HTTPException
+from fastapi import FastAPI, UploadFile, File, Form, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -118,11 +118,45 @@ from fastapi.middleware.cors import CORSMiddleware
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"], # Allows all origins
+    allow_origins=["*"],
     allow_methods=["*"],
-    allow_credentials=True,
+    allow_credentials=False, # Wildcard origins do not support credentials
     allow_headers=["*"],
 )
+
+# --- WEBSOCKET COLLABORATION MANAGER ---
+class ConnectionManager:
+    def __init__(self):
+        self.active_connections: List[WebSocket] = []
+
+    async def connect(self, websocket: WebSocket):
+        await websocket.accept()
+        self.active_connections.append(websocket)
+        await self.broadcast({"type": "presence", "count": len(self.active_connections)})
+
+    def disconnect(self, websocket: WebSocket):
+        if websocket in self.active_connections:
+            self.active_connections.remove(websocket)
+
+    async def broadcast(self, message: dict):
+        for connection in self.active_connections:
+            try:
+                await connection.send_json(message)
+            except:
+                pass
+
+manager = ConnectionManager()
+
+@app.websocket("/ws/{client_id}")
+async def websocket_endpoint(websocket: WebSocket, client_id: str):
+    await manager.connect(websocket)
+    try:
+        while True:
+            data = await websocket.receive_text()
+            # Handle collaboration logic here if needed
+    except WebSocketDisconnect:
+        manager.disconnect(websocket)
+        await manager.broadcast({"type": "presence", "count": len(manager.active_connections)})
 # Initialize Engines
 tagger = SmartTagger()
 retention = RetentionEngine()

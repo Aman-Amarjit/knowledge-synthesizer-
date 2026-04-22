@@ -374,7 +374,14 @@ class UIManager {
             // Update Meta Sidebar
             if (totalPointsEl) totalPointsEl.innerText = `${this.state.analysisResult.keyNodes.length} Insights`;
             if (timestampEl) timestampEl.innerText = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-            if (protocolEl) protocolEl.innerText = this.state.discType.charAt(0).toUpperCase() + this.state.discType.slice(1);
+            if (protocolEl) {
+                const type = this.state.discType.charAt(0).toUpperCase() + this.state.discType.slice(1);
+                protocolEl.innerText = type;
+                
+                // Update Document Title for Professional PDF Filename
+                const date = new Date().toLocaleDateString('en-US', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\//g, '-');
+                document.title = `Knowledge_Synthesizer_Report_${type}_${date}`;
+            }
 
             if (summaryEl) {
                 summaryEl.innerHTML = this.state.analysisResult.summary

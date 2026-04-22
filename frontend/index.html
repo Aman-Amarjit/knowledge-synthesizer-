@@ -4,7 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Knowledge Synthesizer</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#05070a">
+    <title>Knowledge Synthesizer | Executive Intelligence</title>
     <!-- ADDED: FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- ADDED: Google Fonts for 'Human' look and Tech look -->
@@ -100,8 +102,10 @@
 
         /* Hide scrollbar for IE, Edge and Firefox */
         html {
-            -ms-overflow-style: none;  /* IE and Edge */
-            scrollbar-width: none;  /* Firefox */
+            -ms-overflow-style: none;
+            /* IE and Edge */
+            scrollbar-width: none;
+            /* Firefox */
         }
 
         img {
@@ -569,7 +573,7 @@
 
         .page-view {
             display: none;
-            padding-top: 12rem; /* Increased to ensure zero collision with header/back-btn */
+            padding-top: 10rem; /* Optimal gap to avoid collisions */
             min-height: 100vh;
             position: relative;
         }
@@ -598,8 +602,8 @@
         /* --- COMPONENTS --- */
         .back-btn {
             position: absolute;
-            top: 7rem; /* Moved higher to clear content */
-            left: 4rem;
+            top: 5.5rem; /* Lifted higher to clear the title */
+            left: 2rem;
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(10px);
@@ -1325,7 +1329,8 @@
             --scramble-size: clamp(1.8rem, 3.5vw, 2.8rem);
             margin-bottom: 1.5rem;
             display: block;
-            text-align: inherit; /* follow parent alignment */
+            text-align: inherit;
+            /* follow parent alignment */
         }
 
         .js-scramble .scramble-word {
@@ -1346,9 +1351,11 @@
         @keyframes unscramble-logic {
             from {
                 transform: translate(var(--sx), var(--sy)) rotate(var(--rz)) scale(0.8);
-                opacity: 0.6; /* Higher initial opacity to avoid "missing text" look */
+                opacity: 0.6;
+                /* Higher initial opacity to avoid "missing text" look */
                 filter: blur(4px);
             }
+
             to {
                 transform: translate(0, 0) rotate(0) scale(1);
                 opacity: 1;
@@ -1443,12 +1450,14 @@
             left: 0;
             width: 100%;
             z-index: 10005;
-            padding: 0.8rem 4rem; /* More compact height */
+            padding: 0.8rem 4rem;
+            /* More compact height */
             display: flex;
             justify-content: space-between;
             align-items: center;
             transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
-            background: rgba(var(--bg-primary-rgb), 0.2); /* More transparent */
+            background: rgba(var(--bg-primary-rgb), 0.2);
+            /* More transparent */
             backdrop-filter: blur(20px) saturate(180%);
             -webkit-backdrop-filter: blur(20px) saturate(180%);
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
@@ -1469,13 +1478,15 @@
             color: var(--text-primary);
             font-family: 'Space Grotesk', sans-serif;
             font-weight: 700;
-            font-size: 1.1rem; /* Sleeker logo text */
+            font-size: 1.1rem;
+            /* Sleeker logo text */
             letter-spacing: 1px;
             text-transform: uppercase;
         }
 
         .logo-link img {
-            width: 24px; /* More compact icon */
+            width: 24px;
+            /* More compact icon */
             height: 24px;
             filter: drop-shadow(0 0 8px var(--accent-color));
             transition: transform 0.3s ease;
@@ -1495,7 +1506,8 @@
             text-decoration: none;
             color: var(--text-secondary);
             font-weight: 600;
-            font-size: 0.75rem; /* More professional smallcaps */
+            font-size: 0.75rem;
+            /* More professional smallcaps */
             text-transform: uppercase;
             letter-spacing: 1.5px;
             transition: all 0.3s ease;
@@ -1551,7 +1563,7 @@
 
         /* --- End of Global Styles --- */
 
-        /* --- PRINT / PDF EXPORT OPTIMIZATION --- */
+        /* --- PROFESSIONAL RESULTS-ONLY PDF EXPORT --- */
         @media print {
             @page {
                 margin: 1.5cm;
@@ -1560,14 +1572,15 @@
 
             body {
                 background: white !important;
-                color: #000 !important;
-                font-family: 'Times New Roman', serif !important;
-                /* Most legible for print */
+                color: black !important;
+                font-family: serif !important; /* Professional document font */
                 line-height: 1.5;
                 font-size: 12pt !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
 
-            /* Hide everything but the report */
+            /* Hide EVERYTHING that looks like a webpage */
             #initial-preloader,
             .processing-overlay,
             .floating-theme-toggle,
@@ -1583,208 +1596,122 @@
             footer,
             .mouse-svg,
             .area-replay,
-            .hero,
-            .scramble-container,
+            header,
+            .legend-placeholder,
             .btn-primary,
             .btn-secondary,
+            .hero,
+            .scramble-container,
             .how-to-section,
             .elevator-pitch,
-            .z-section {
+            .z-section,
+            #themeToggle,
+            .section-badge,
+            .graph-wrapper,
+            .area-graph,
+            .replay-btn,
+            .results-header p {
                 display: none !important;
             }
 
-            #mainContainer,
+            #mainContainer {
+                display: block !important;
+                width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
             #result-view {
                 display: block !important;
                 padding: 0 !important;
-                margin: 0 auto !important;
-                width: 95% !important;
             }
 
             .results-header {
-                display: block !important;
-                text-align: center;
-                border-bottom: 3px solid #000 !important;
-                padding-bottom: 0.8cm !important;
-                margin-bottom: 1cm !important;
+                border-bottom: 2pt solid black;
+                margin-bottom: 1.5rem;
+                padding-bottom: 0.5rem;
             }
 
             .results-header h1 {
-                font-size: 32pt !important;
-                text-transform: uppercase !important;
-                font-weight: 900 !important;
+                font-size: 22pt !important;
+                color: black !important;
                 margin: 0 !important;
-                color: #000 !important;
-            }
-
-            .results-header::before {
-                content: 'OFFICIAL INTELLIGENCE SYNTHESIS';
-                display: block;
-                font-size: 11pt;
                 font-weight: bold;
-                letter-spacing: 6px;
-                color: #000;
-                margin-bottom: 0.3cm;
-            }
-
-            .report-meta-grid {
-                display: grid !important;
-                grid-template-columns: repeat(2, 1fr) !important;
-                gap: 0.8cm !important;
-                border: 2px solid #000 !important;
-                padding: 0.5cm !important;
-                margin-bottom: 1cm !important;
-                background: #fff !important;
-            }
-
-            .meta-item {
-                border-bottom: 1pt solid #ccc;
-                padding: 8pt 0;
-            }
-
-            .meta-label {
-                color: #000 !important;
-                font-size: 10pt !important;
-                font-weight: 900 !important;
                 text-transform: uppercase;
             }
 
-            .meta-value {
-                color: #000 !important;
-                font-size: 12pt !important;
-                font-weight: bold;
+            /* Minimalist metadata line */
+            .report-meta-grid {
+                display: block !important;
+                border-bottom: 1pt solid #ccc !important;
+                margin-bottom: 2rem !important;
+                padding-bottom: 1rem !important;
             }
 
-            .results-dashboard {
-                display: block !important;
+            .meta-item {
+                display: inline-block !important;
+                margin-right: 2rem !important;
+            }
+
+            .meta-label {
+                font-size: 9pt !important;
+                font-weight: bold;
+                text-transform: uppercase;
+                color: #555;
+            }
+
+            .meta-value {
+                font-size: 10pt !important;
+                font-weight: normal;
+                color: black;
             }
 
             .result-card {
-                border: none !important;
-                box-shadow: none !important;
-                padding: 0 !important;
-                margin-bottom: 1.5cm !important;
+                margin-bottom: 2rem !important;
                 page-break-inside: avoid;
-                transform: none !important;
-                /* Fix mirroring */
-            }
-
-            .insight-card-inner {
-                transform: none !important;
-                /* Fix mirroring */
-                display: block !important;
-            }
-
-            .card-header {
-                border-bottom: 2pt solid #000 !important;
-                margin-bottom: 15pt !important;
-                padding-bottom: 5pt !important;
-                display: flex !important;
-                align-items: center !important;
-            }
-
-            .section-badge {
-                border: 2pt solid #000 !important;
-                color: #000 !important;
-                background: none !important;
-                padding: 3pt 8pt !important;
-                font-weight: bold;
-                border-radius: 4px !important;
-                margin-right: 15pt !important;
             }
 
             .card-title {
-                font-size: 18pt !important;
-                font-weight: 900 !important;
-                text-transform: uppercase !important;
-                margin: 0 !important;
+                font-size: 16pt !important;
+                font-weight: bold !important;
+                text-transform: uppercase;
+                margin-bottom: 0.8rem;
+                border-bottom: 1pt solid black;
+            }
+
+            .brief-content p {
+                font-size: 12pt !important;
+                text-align: justify;
             }
 
             .insight-item {
-                background: none !important;
-                border: 1pt solid #eee !important;
-                margin-bottom: 15pt !important;
-                padding: 15pt !important;
-                border-left: none !important;
-                /* Removed vertical bar */
-                transform: none !important;
+                border-left: 3pt solid black !important;
+                padding: 1rem !important;
+                margin-bottom: 1rem !important;
+                background: #f9f9f9 !important;
+                page-break-inside: avoid;
             }
 
-            .insight-front {
-                background: none !important;
-                font-weight: 900 !important;
-                font-size: 12pt !important;
-                margin-bottom: 5pt;
-                transform: none !important;
-                /* Fix mirroring */
+            .insight-front span {
+                font-weight: bold !important;
+                font-size: 12pt;
             }
 
             .insight-back {
                 display: block !important;
-                position: static !important;
-                /* Allow normal flow in print */
-                margin-top: 10pt !important;
-                font-size: 11pt !important;
-                color: #333 !important;
-                font-style: italic !important;
-                line-height: 1.4;
-                transform: none !important;
-                /* Fix mirroring */
-                border-top: 1pt dashed #eee !important;
-                padding-top: 5pt !important;
-            }
-
-            .brief-content {
-                background: #fff !important;
-                border: 1.5pt solid #000 !important;
-                padding: 20pt !important;
-                font-size: 12pt !important;
-                text-align: justify !important;
-                line-height: 1.6;
-            }
-
-            .area-graph {
-                display: block !important;
-                height: 550px !important;
-                border: 2pt solid #000 !important;
-                page-break-before: always;
-                margin-top: 1cm;
-                background: #fff !important;
-            }
-
-            .graph-wrapper canvas {
-                filter: invert(1) hue-rotate(180deg) brightness(1.2) !important;
-                /* Make white text black, keep colors similar */
-            }
-
-            .legend {
-                position: static !important;
-                margin-top: 10pt !important;
-                background: #fff !important;
-                border: 1pt solid #000 !important;
-                color: #000 !important;
-                display: flex !important;
-                gap: 15pt !important;
-                padding: 10pt !important;
-                box-shadow: none !important;
-            }
-
-            .legend div {
-                color: #000 !important;
-                font-weight: bold !important;
-                font-size: 10pt !important;
+                margin-top: 0.5rem;
+                font-size: 11pt;
             }
 
             #result-view::after {
-                content: 'DOCUMENT AUTHENTICATED BY NEURAL ENGINE | CONFIDENTIAL REPORT';
+                content: 'END OF SYNTHESIS REPORT';
                 display: block;
                 text-align: center;
                 font-size: 10pt;
                 font-weight: bold;
-                color: #000;
                 margin-top: 2cm;
-                border-top: 2pt solid #000;
-                padding-top: 15pt;
+                border-top: 1pt solid black;
+                padding-top: 10pt;
             }
         }
 
@@ -2403,9 +2330,11 @@
         }
 
         /* Specific Areas */
-        .replay-card {
+        .area-brief {
             grid-column: 1 / -1;
-            grid-row: 1;
+            grid-row: 1; /* Summary at the Top */
+            min-height: 120px;
+            margin-bottom: 1rem;
         }
 
         .area-keypoints {
@@ -2416,19 +2345,53 @@
             flex-direction: column;
         }
 
-        .area-brief {
-            grid-column: 1 / -1;
-            /* Full Width */
-            grid-row: 3;
-            min-height: 150px;
-            margin-top: 1rem;
-        }
-
         .area-graph {
             grid-column: 2;
             grid-row: 2;
             height: 600px;
             position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .graph-legend-overlay {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            padding: 0.8rem;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            z-index: 5;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px currentColor;
+        }
+
+
+        .replay-card {
+            grid-column: 1 / -1;
+            grid-row: 3; /* Replay at the Bottom */
+            margin-top: 2rem;
         }
 
         /* Legend removed - now drawn natively on canvas */
@@ -2505,6 +2468,11 @@
 
         .insight-front,
         .insight-back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
             border-radius: 12px;
@@ -2514,16 +2482,27 @@
             border: 1px solid rgba(255, 255, 255, 0.05);
             display: flex;
             align-items: center;
+            transform: translateZ(0); /* Fix mirroring/bleeding */
         }
 
         .insight-front {
             background: rgba(255, 255, 255, 0.03);
             backdrop-filter: blur(10px);
             z-index: 2;
-            transform: rotateY(0deg);
+            transform: rotateY(0deg) translateZ(1px);
             color: var(--text-primary);
             font-weight: 500;
             line-height: 1.5;
+        }
+
+        .insight-back {
+            background: var(--bg-primary);
+            color: var(--accent-color);
+            transform: rotateY(180deg) translateZ(1px);
+            justify-content: center;
+            text-align: center;
+            font-style: italic;
+            z-index: 1;
         }
 
         /* --- TECH LOADER ANIMATIONS --- */
@@ -2557,23 +2536,6 @@
             border-bottom-color: #ff0055;
             border-radius: 50%;
             animation: spin 1.5s linear infinite reverse;
-        }
-
-        .insight-back {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--bg-primary);
-            color: var(--accent-color);
-            transform: rotateY(180deg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            font-style: italic;
-            z-index: 1;
         }
 
         .cool-point {
@@ -2846,6 +2808,7 @@
         }
 
         @media (max-width: 1024px) {
+
             .z-section,
             .z-section:nth-child(even) {
                 flex-direction: column;
@@ -2900,9 +2863,10 @@
             flex-direction: row !important;
             align-items: center;
             justify-content: center;
-            gap: 7rem; 
+            gap: 7rem;
             margin-bottom: 12rem;
-            padding: 0 5%; /* Less padding to allow wider content */
+            padding: 0 5%;
+            /* Less padding to allow wider content */
         }
 
         .z-section:nth-child(even) {
@@ -2910,15 +2874,18 @@
         }
 
         .z-text {
-            flex: 1; /* Allow to grow */
-            max-width: 650px; /* Wider for better screen usage */
+            flex: 1;
+            /* Allow to grow */
+            max-width: 650px;
+            /* Wider for better screen usage */
             text-align: left !important;
         }
 
         .z-text h2 {
             margin-bottom: 1.5rem;
             line-height: 1.2;
-            font-size: 2.5rem; /* Slightly larger for impact */
+            font-size: 2.5rem;
+            /* Slightly larger for impact */
         }
 
         .z-image {
@@ -2976,6 +2943,36 @@
         :root .replay-btn {
             box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);
         }
+
+        /* ADDED: Collaboration Badge */
+        .collab-badge {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.4rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-left: 2rem;
+        }
+
+        .collab-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #22c55e;
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
     </style>
 </head>
 <!-- UPDATED: Initial state is data-theme="dark" for deeptech look on load -->
@@ -2987,6 +2984,13 @@
             <img src="assets/team_symbol.png" alt="Logo">
             <span>SYNTHESIZER</span>
         </a>
+
+        <!-- ADDED: Collaboration Indicator -->
+        <div id="collab-indicator" class="collab-badge" title="Live Collaboration Session">
+            <div class="collab-dot"></div>
+            <span id="collab-count">1 Online</span>
+        </div>
+
         <nav>
             <ul>
                 <li><a href="#" onclick="navigateTo('home-view')">Home</a></li>
@@ -3065,11 +3069,14 @@
                     <div class="scramble-container" id="scrambleContainer" aria-hidden="true">
                         <!-- Content generated by JS -->
                     </div>
-                    <div class="scramble-subtitle">Scanning Intelligence · Synthesizing Insight</div>
+                    <div class="scramble-subtitle">EdTech Intelligence · Discussion Mapping · Real-Time Synthesis</div>
+
+
 
                     <p
-                        style="max-width: 550px; text-align: center; margin-bottom: 2.5rem; opacity: 0.8; font-size: 0.95rem;">
-                        Synthesize complex discussions into clear, interactive learning maps in real-time.
+                        style="max-width: 600px; text-align: center; margin: 1.5rem auto 2.5rem; opacity: 0.8; font-size: 1rem; line-height: 1.6;">
+                        Transforming classroom debates and unstructured discussions into high-fidelity, interactive
+                        knowledge maps using advanced AI synthesis.
                     </p>
 
                     <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
@@ -3222,7 +3229,8 @@
 
             <div class="z-section reveal fade-up">
                 <div class="z-text">
-                    <h2 class="js-scramble" data-scramble="The Benefit: Visual Knowledge">The Benefit: Visual Knowledge</h2>
+                    <h2 class="js-scramble" data-scramble="The Benefit: Visual Knowledge">The Benefit: Visual Knowledge
+                    </h2>
                     <p>Transform linear conversations into interactive visual landscapes. Students and educators can
                         navigate through complex debates at a glance, instantly spotting the flow of logic, identifying
                         consensus, and pinpointing unresolved friction. This visual approach deepens comprehension and
@@ -3421,18 +3429,19 @@
                 </div>
 
                 <!-- 3.3 GRAPHS & MAPS -->
-                <div class="result-card area-graph">
+                <div class="area-graph result-card">
                     <div class="card-header">
-                        <span class="section-badge">3.3</span>
-                        <span class="card-title">Memory Maps & Graphs</span>
-                        <div style="margin-left: auto; font-size: 0.8rem; opacity: 0.6;">
-                            <i class="fas fa-mouse-pointer"></i> Interactive
-                        </div>
+                        <span class="section-badge">3.2</span>
+                        <h3 class="card-title">Knowledge Graph | Neural Nexus</h3>
                     </div>
-
+                    <div class="graph-legend-overlay">
+                        <div class="legend-item"><div class="legend-dot" style="background: var(--node-concept); color: var(--node-concept);"></div>CORE NEXUS</div>
+                        <div class="legend-item"><div class="legend-dot" style="background: var(--node-argument); color: var(--node-argument);"></div>SUPPORTING VECTOR</div>
+                        <div class="legend-item"><div class="legend-dot" style="background: var(--node-counter); color: var(--node-counter);"></div>FRICTION POINT</div>
+                        <div class="legend-item"><div class="legend-dot" style="background: var(--node-unresolved); color: var(--node-unresolved);"></div>SECONDARY INSIGHTS</div>
+                    </div>
                     <div class="graph-wrapper">
                         <canvas id="knowledgeGraph"></canvas>
-                        <div class="legend-placeholder"></div>
                     </div>
                 </div>
 
@@ -3447,7 +3456,7 @@
         <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
 
         <script src="src/config.js"></script>
-        <script src="src/graph/renderer.js"></script>
+        <script src="src/graph/renderer_v2.js"></script>
         <script src="src/ui/interface.js"></script>
         <script src="src/ui/navigation.js"></script>
         <script src="src/api/client.js"></script>
@@ -3488,15 +3497,50 @@
                 initScramble(document.getElementById('scrambleContainer'), "KNOWLEDGE SYNTHESIZER", true);
 
                 // Init header logo
-                document.querySelectorAll('.header-scramble').forEach(function(el) {
+                document.querySelectorAll('.header-scramble').forEach(function (el) {
                     initScramble(el, "SYNTHESIZER", false);
                 });
 
                 // Init all tagged titles
-                document.querySelectorAll('.js-scramble').forEach(function(el) {
+                document.querySelectorAll('.js-scramble').forEach(function (el) {
                     var text = el.getAttribute('data-scramble') || el.textContent;
                     initScramble(el, text, false);
                 });
+
+                // --- ADDED: PWA & COLLABORATION INITIALIZATION ---
+                
+                // 1. Service Worker Registration
+                if ('serviceWorker' in navigator) {
+                    window.addEventListener('load', () => {
+                        navigator.serviceWorker.register('sw.js')
+                            .then(reg => console.log('PWA Service Worker Registered'))
+                            .catch(err => console.log('PWA Service Worker Failed', err));
+                    });
+                }
+
+                // 2. WebSocket Collaboration Client
+                const clientId = Math.random().toString(36).substring(7);
+                const wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+                const wsUrl = `${wsProtocol}//${window.location.host}/ws/${clientId}`;
+                
+                let socket;
+                function connectWS() {
+                    socket = new WebSocket(wsUrl);
+                    socket.onmessage = (event) => {
+                        const msg = JSON.parse(event.data);
+                        if (msg.type === 'presence') {
+                            console.log('User presence update:', msg);
+                            // Potentially update collab-count here
+                        }
+                    };
+                    socket.onclose = () => setTimeout(connectWS, 3000); // Auto-reconnect
+                }
+                
+                // Only connect if not on a local file
+                if (window.location.protocol.startsWith('http')) {
+                    connectWS();
+                }
+
             })();
         </script>
     </footer>
